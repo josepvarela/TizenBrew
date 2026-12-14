@@ -44,7 +44,7 @@ function ModuleTile({ module, id, state }) {
       className={`group flex flex-col items-center justify-start gap-3 rounded-2xl bg-slate-900/90 p-4 text-center shadow-xl ring-1 ring-white/10 transition-transform ${focused ? 'focus scale-105' : 'hover:bg-slate-800'}`}
       style={{ minHeight: '25vh', width: '100%' }}
     >
-      <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-700 to-slate-950 shadow-lg ring-1 ring-white/10"
+      <div className="relative flex items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-slate-700 to-slate-950 shadow-lg ring-1 ring-white/10"
         style={{ width: 'min(13vh, 13vw)', height: 'min(13vh, 13vw)' }}>
         <span className="absolute text-4xl font-bold text-slate-300">{initials}</span>
         {module.icon && (
