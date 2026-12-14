@@ -9,6 +9,7 @@ Application modules are simply web pages without any modifications. They are not
 - `packageType`: The type of the module. Should be `app`.
 - `appName`: The name of the module (user friendly, like "TizenTube").
 - `appPath`: The path to the index.html file. (like `app/index.html`)
+- `icon` (optional): The module icon path relative to the package root (like `icon.png` or `assets/icon.png`). TizenBrew displays it on the home launcher; if omitted or unavailable, a generated monogram is shown.
 - `keys`: The keys that should be registered using the [TVInputDevice](https://developer.samsung.com/smarttv/develop/api-references/tizen-web-device-api-references/tvinputdevice-api.html) API.
 - `serviceFile`: The main JavaScript file of the service (NodeJS).
 - `evaluateScriptOnDocumentStart`: Whether to evaluate the script on document start. (Before the page is fully loaded)
@@ -20,6 +21,7 @@ Site modification modules are basically the same as application modules, but the
 - `packageType`: The type of the module. Should be `mods`
 - `appName`: The name of the module (user friendly, like "TizenTube").
 - `websiteURL`: The URL of the website.
+- `icon` (optional): The module icon path relative to the package root (like `icon.png`) or an HTTPS image URL. TizenBrew displays it on the home launcher; if omitted or unavailable, a generated monogram is shown.
 - `serviceFile`: The main JavaScript file of the service. Used if exists.
 - `main`: The JavaScript file to be injected to the website.
 - `keys`: The keys that should be registered using the [TVInputDevice](https://developer.samsung.com/smarttv/develop/api-references/tizen-web-device-api-references/tvinputdevice-api.html) API.
