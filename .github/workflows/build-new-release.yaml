@@ -21,7 +21,7 @@ jobs:
       - name: Install modules and transpile service
         working-directory: tizenbrew-app/TizenBrew/service-nextgen/service
         run: |
-          sudo apt install -y expect zip coreutils
+          sudo apt install -y expect zip coreutils python3-pip
           sudo curl -Lo /usr/bin/ldid https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_linux_x86_64
           sudo chmod a+rwx /usr/bin/ldid
           npm install
@@ -67,6 +67,12 @@ jobs:
           sed -i "s|\$GITHUB_WORKSPACE|${GITHUB_WORKSPACE}|g" "${GITHUB_WORKSPACE}/tizen-studio-data/profile/profiles.xml"
           sed -i "s|\$KEY_PW|${{ secrets.TIZEN_AUTHOR_KEY_PW }}|g" "${GITHUB_WORKSPACE}/tizen-studio-data/profile/profiles.xml"
           chmod 755 "./tizen-studio-data/profile/profiles.xml"
+
+      - name: Generate 640x360 launcher banner
+        working-directory: tizenbrew-app/TizenBrew
+        run: |
+          python3 -m pip install --break-system-packages cairosvg pillow
+          python3 create-banner.py
 
       - name: Build TizenBrew
         working-directory: tizenbrew-app/TizenBrew
