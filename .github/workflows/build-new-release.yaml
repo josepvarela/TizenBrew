@@ -2,8 +2,11 @@ name: Build TizenBrew Standalone Application and Release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*.*.*'
+  workflow_dispatch:
 
 env:
   TIZEN_STUDIO_VER: 5.6
@@ -96,6 +99,7 @@ jobs:
             path: tizenbrew-app/TizenBrew/release/TizenBrewStandalone-Old.wgt
       
       - name: Release TizenBrew Build Results
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ env.RELEASE_VERSION }}
