@@ -2,11 +2,13 @@ const { readConfig } = require('./configuration.js');
 const fetch = require('node-fetch');
 
 function getModuleIcon(module, moduleJson) {
-    if (!moduleJson.icon || typeof moduleJson.icon !== 'string') return null;
+    const iconPath = typeof moduleJson.icon === 'string' && moduleJson.icon
+        ? moduleJson.icon
+        : (moduleJson.packageType === 'mods' ? 'standalone/icon.png' : 'icon.png');
 
-    if (/^https?:\/\//i.test(moduleJson.icon)) return moduleJson.icon;
+    if (/^https?:\/\//i.test(iconPath)) return iconPath;
 
-    return `http://127.0.0.1:8081/module/${encodeURIComponent(module)}/${moduleJson.icon.replace(/^\.\//, '')}`;
+    return `http://127.0.0.1:8081/module/${encodeURIComponent(module)}/${iconPath.replace(/^\.\//, '')}`;
 }
 
 function loadModules() {
